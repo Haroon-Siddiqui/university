@@ -11,6 +11,7 @@ string oddishOrEvenish(int num01);
 string timeCalculator(int h, int m);
 string alphaNumeric(int num);
 int reverseNum(int numA);
+string calculatePoolState(float volume, float flowRateP1, float flowRateP2, float hoursAway);
 
 int main()
 {
@@ -133,7 +134,7 @@ int main()
             {
                 float part1, part2;
                 part1 = -b / (2 * a);
-                part2 = sqrt(-det) / (2 * a); // Fixed: Added () around 2*a so it divides correctly
+                part2 = sqrt(-det) / (2 * a);
 
                 cout << " x = " << part1 << " + " << part2 << "i \n";
                 cout << " x = " << part1 << " - " << part2 << "i\n";
@@ -222,23 +223,26 @@ int main()
                 cout << alphaNumeric(inptNum);
             }
         }
-        // else if (userSelection == 15)
-        // {
-        //     int volume, p1, p2;
-        //     float hoursAway;
+        else if (userSelection == 15)
+        {
+            int percentP1, percentP2, percentPoolFill;
+            float hoursAway, volume, flowRateP1, flowRateP2;
 
-        //     cout << "Enter Volume of the pool (in litres): ";
-        //     cin >> volume;
+            cout << "Enter Volume of the pool (in litres): ";
+            cin >> volume;
 
-        //     cout << "Enter flow rate of frist pipe (per hour): ";
-        //     cin >> p1;
+            cout << "Enter flow rate of frist pipe (per hour): ";
+            cin >> flowRateP1;
 
-        //     cout << "Enter flow rate of second pipe (per hour): ";
-        //     cin >> p2;
+            cout << "Enter flow rate of second pipe (per hour): ";
+            cin >> flowRateP2;
 
-        //     cout << "Enter no. of Hours that the workers are absent: ";
-        //     cin >> hoursAway;
-        // }
+            cout << "Enter no. of Hours that the workers are absent: ";
+            cin >> hoursAway;
+
+            string poolResult = calculatePoolState(volume, flowRateP1, flowRateP2, hoursAway);
+            cout << poolResult <<"\n";
+        }
         else if (userSelection == 16)
         {
             int numA = 0;
@@ -258,8 +262,7 @@ int main()
 
             reverse = reverseNum(inptNum);
 
-            cout<<"The Reverse of "<<inptNum <<" is " <<reverse <<" which in English is "<<alphaNumeric(reverse);
-
+            cout << "The Reverse of " << inptNum << " is " << reverse << " which in English is " << alphaNumeric(reverse);
         }
         else
         {
@@ -374,4 +377,36 @@ int reverseNum(int numA)
         numA = numA / 10;
     }
     return reverse;
+}
+string calculatePoolState(float volume, float flowRateP1, float flowRateP2, float hoursAway)
+{
+    
+    float water1 = flowRateP1 * hoursAway;
+    float water2 = flowRateP2 * hoursAway;
+    float totalWater = water1 + water2;
+
+    
+    string outputMsg = "";
+    
+    if (totalWater <= volume)
+    {
+        // Water did not OverFlow
+        
+        int percentPoolFill = (totalWater / volume) * 100;
+        int percentP1 = (water1 / totalWater) * 100;
+        int percentP2 = (water2 / totalWater) * 100;
+
+        outputMsg = "The pool is " + to_string(percentPoolFill) + "% full. \n Pipe 1: " + to_string(percentP1) + "%. \n Pipe 2: " + to_string(percentP2) + "%.\n";
+    }
+    else
+    {
+        // water OverFlowed
+        float overFlow = totalWater - volume;
+
+        
+        outputMsg = "\nFor " + to_string(hoursAway) + " hours the pool overflows with " + to_string(overFlow) + " liters.";
+    }
+    
+    
+    return outputMsg;
 }

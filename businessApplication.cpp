@@ -10,14 +10,14 @@ int noOfLeeds;
 // Global Arrays
 string name[100], contactNo[100], product[100];
 int leedStatus[100];
-
+//Functions Prototype
 void mainMenu();
 void clearBuffer();
 
 int main()
 {
 
-    int choice = 10; // initialized choice so that loop may run for the first time.
+    int choice; // initialized a random choice so that loop may run for the first time.
 
     do
     {
@@ -33,6 +33,7 @@ int main()
             int counter = 0;
             cout << "Enter Number of leeds you want to enter(1-99): ";
             cin >> noOfLeeds;
+
             if (noOfLeeds < 1 || noOfLeeds >= 100)
             {
                 cout << "\n\nInvalid Input!\n";
@@ -46,6 +47,9 @@ int main()
                 {
                     cout << "Enter Name Of leed " << (counter + 1) << ": ";
                     getline(cin, name[counter]);
+
+                    cout << "Interested Product: ";
+                    getline(cin, product[counter]);
 
                     do
                     {
@@ -67,10 +71,8 @@ int main()
                     cout << "Enter Contact number(03xx-xxxxxxx/Nill): ";
                     cin >> contactNo[counter];
 
+                    // CLearing the buffer.
                     clearBuffer();
-
-                    cout << "Interested Product: ";
-                    getline(cin, product[counter]);
 
                     // counter increment to make it repeatedly ask for leed's data
                     counter++;
@@ -83,7 +85,7 @@ int main()
 
             int counter = 0;
 
-            if (convertedLeeds <= noOfLeeds && convertedLeeds >= 0)
+            if (noOfLeeds > 0 && convertedLeeds <= noOfLeeds && convertedLeeds >= 0)
             {
                 convertedLeeds = 0;
                 while (counter < noOfLeeds)
@@ -158,8 +160,9 @@ void clearBuffer()
     cin.ignore(1000, '\n');
 }
 
-// Notes:
+// My Notes:
 //
-//       next step is to add an option to that can list all records at the same time
+//       next version should include an option to that can list all records at the same time
 //
-//         check subtle issues
+//         check for invalid inout issues using cin.fail
+//

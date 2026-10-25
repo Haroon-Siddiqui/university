@@ -142,7 +142,6 @@ int main()
         }
         else if (userSelection == 9)
         {
-            // For Option 9, we ask the user for input and multiply it by 5
             int number;
             cout << "Enter a number to multiply by 5: ";
             cin >> number;
@@ -258,7 +257,7 @@ int main()
             cout << "Enter a Number: ";
             cin >> inptNum;
 
-            // Using Function Defined already for 'Reverse' and 'numeric into alphabets program'
+            // Using Function Defined already for "Reverse" and "numeric into alphabets program"
 
             reverse = reverseNum(inptNum);
 
@@ -356,7 +355,7 @@ string alphaNumeric(int num)
     }
     else if (num >= 10 && num < 20)
     {
-        // did num - 10 as the array starts at 0 (gives logical error if its not included)
+        // did num - 10 as the array starts at 0 (gave logical error-if its not included)
         return teens[num - 10];
     }
     else

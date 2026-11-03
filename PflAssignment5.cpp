@@ -230,6 +230,10 @@ void userInterface(int &userSelection)
         cout << "Enter 8  for Calculate Money for Lily's Washing Machine\n";
         cout << "Enter 9  for Expense Calculator\n";
         cout << "Enter 10 for Printing I am Happy /unless n is pressed\n";
+        cout << "Enter 11 for Printing I am Happy /unless n is pressed\n";
+        cout << "Enter 12 for Printing I am Happy /unless n is pressed\n";
+        cout << "Enter 13 for Printing I am Happy /unless n is pressed\n";
+        cout << "Enter 14 for Printing I am Happy /unless n is pressed\n";
 
         // input
         cout << "Enter Here:  ";

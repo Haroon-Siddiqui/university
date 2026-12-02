@@ -12,6 +12,7 @@ string name[100], contactNo[100], product[100];
 int leedStatus[100];
 //Functions Prototype
 void mainMenu();
+void header();
 void clearBuffer();
 
 int main()
@@ -137,21 +138,27 @@ int main()
 
     return 0;
 }
+
+
+void header()
+{
+    cout << " +==============================================================================+ \n";
+    cout << " |                                       CRM                                    |\n";
+    cout << " |                              Customer Management System                      |\n";
+    cout << " +==============================================================================+ \n";
+}
 void mainMenu()
 {
 
-    cout << " +=============================+ \n";
-    cout << " |            CRM              | \n";
-    cout << " |  Customer Management System | \n";
-    cout << " +=============================+ \n";
-    cout << " |                             | \n";
-    cout << " |     Business Dashboard      | \n";
-    cout << " |                             | \n";
-    cout << " | [1]-Initailze / Add Data    | \n";
-    cout << " | [2]-Perform Calculations    | \n";
-    cout << " | [3]-Display Results         | \n";
-    cout << " | [4]-Exit                    | \n";
-    cout << " |_____________________________| \n";
+    
+    cout << "                                     \n";
+    cout << "                                  Business Dashboard        \n";
+    cout << "                                     \n";
+    cout << "       [1]-Initailze / Add Data      \n";
+    cout << "       [2]-Perform Calculations      \n";
+    cout << "       [3]-Display Results           \n";
+    cout << "       [4]-Exit                      \n";
+    cout << " _________________________________________________________________________________ \n";
     cout << "\n Enter Your Choice: ";
 }
 void clearBuffer()

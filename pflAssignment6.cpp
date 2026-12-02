@@ -4,9 +4,11 @@ using namespace std;
 
 void userInterface(int &userSelection);
 
-string brickFit(int brickH, int brickW, int brickD, int holeW, int holeH);
+string brickFit(float brickH, float brickW, float brickD, float holeW, float holeH);
+float calculateDamage(string typeP, string typeE, int powerP, int defenceE);
+string plant(int water, int fert, int temp, string seed);
 
-int main ()
+int main()
 {
     // Variable Initializtions and declerations
     int userSelection;
@@ -18,7 +20,6 @@ int main ()
         int userSelection;
         // Spacing
         cout << "\n\n";
-        
 
         // Printing User Interface
         userInterface(userSelection);
@@ -26,18 +27,18 @@ int main ()
         // Main Loop for Condition Checking
         if (userSelection == 1)
         {
-            int bHeight, bWidth, bDepth, hWidth, hHeight;
-            
-            cout <<"Enter the Height of the Brick: ";
+            float bHeight, bWidth, bDepth, hWidth, hHeight;
+
+            cout << "Enter the Height of the Brick: ";
             cin >> bHeight;
-            cout <<"Enter the Height of the Brick: ";
+            cout << "Enter the bWidth of the Brick: ";
             cin >> bWidth;
-            cout <<"Enter the Height of the Brick: ";
+            cout << "Enter the bDepth of the Brick: ";
             cin >> bDepth;
-            cout <<"Enter the Height of the Brick: ";
-            cin >> bHeight;
-            cout <<"Enter the Height of the Brick: ";
-            cin >> bDepth;
+            cout << "Enter the hWidth of the Brick: ";
+            cin >> hWidth;
+            cout << "Enter the hHeight of the Brick: ";
+            cin >> hHeight;
 
             cout << brickFit(bHeight, bWidth, bDepth, hWidth, hHeight);
         }
@@ -46,33 +47,47 @@ int main ()
             string typeP, typeE;
             int powerP, defenceE;
 
-            cout <<"Enter your Pokemon Type (fire, water, grass, electric): ";
+            cout << "Enter your Pokemon Type (fire, water, grass, electric): ";
             cin >> typeP;
-            cout <<"Enter your Enemy's Poekmon Type (fire, water, grass, electric): ";
+            cout << "Enter your Enemy's Poekmon Type (fire, water, grass, electric): ";
             cin >> typeE;
-            cout <<"Enter your Attack Power: ";
+            cout << "Enter your powerP Power: ";
             cin >> powerP;
-            cout <<"Enter your Enemy's Poekmon Type (fire, water, grass, electric): ";
+            cout << "Enter your Enemy's Poekmon Type (fire, water, grass, electric): ";
             cin >> defenceE;
-
 
             cout << calculateDamage(typeP, typeE, powerP, defenceE);
         }
         else if (userSelection == 3)
         {
-            //P3
+            int water, fert, temp;
+            string seed;
+
+            cout << "Enter the seed: ";
+            cin >> seed;
+            cout << "Enter the No. of times water is given: : ";
+            cin >> water;
+            cout << "Enter the No. of times fertilizer is given: ";
+            cin >> fert;
+            cout << "Enter the recorded temperature: ";
+            cin >> temp;
+            cout << "Enter the seed: ";
+            cin >> seed;
+
+
+            //==============================================================================================================================================
         }
         else if (userSelection == 4)
         {
-            //P4
+            // P4
         }
         else if (userSelection == 5)
         {
-            //P5
+            // P5
         }
         else if (userSelection == 6)
         {
-            //P6
+            // P6
         }
         else
         {
@@ -124,28 +139,21 @@ void userInterface(int &userSelection)
         }
     }
 }
-string brickFit(int brickH, int brickW, int brickD, int holeW, int holeH)
+string brickFit(float brickH, float brickW, float brickD, float holeW, float holeH)
 {
-    int areaB, areaH;
+    float areaB, areaH;
     string output;
+
     areaH = holeW * holeH;
 
-    if(brickH > brickW && brickH > brickD)
+    if (brickH <= holeH && brickW <= holeW || brickH <= holeH && brickD <= holeW || brickW <= holeH && brickH <= holeW || brickW <= holeH && brickD <= holeW || brickD <= holeH && brickH <= holeW || brickD <= holeH && brickW <= holeW)
     {
-        areaB = brickW * brickD;
+        output = "True";
     }
-    else if(brickW > brickH && brickW > brickD)
-    {
-        areaB = brickH * brickD;
-    }
-    else 
-    {
-        areaB = brickH * brickW;
-    }
-    if (areaB <= areaH)
-        {output = "True";}
     else
-        {output = "False";}
+    {
+        output = "False";
+    }
 
     return output;
 }
@@ -153,60 +161,61 @@ float calculateDamage(string typeP, string typeE, int powerP, int defenceE)
 {
     float damage;
 
-    damage = 50*(attack/defence)* ;//effectiveness
-
-    if(typeP == typeE)
+    if (typeP == "fire" && typeE == "grass")
     {
-        damage = 50 * (attack/defence) * 0.5 ;
-    }
-    else if (typeP == "fire" && typeE == "grass")
-    {
-        damage = 50 * (attack/defence) * 2 ;
+        damage = 50 * (powerP / defenceE) * 2;
     }
     else if (typeP == "grass" && typeE == "fire")
     {
-        damage = 50 * (attack/defence) * 0.5 ;
+        damage = 50 * (powerP / defenceE) * 0.5;
     }
     else if (typeP == "fire" && typeE == "water")
     {
-        damage = 50 * (attack/defence) * 0.5 ;
+        damage = 50 * (powerP / defenceE) * 0.5;
     }
     else if (typeP == "water" && typeE == "fire")
     {
-        damage = 50 * (attack/defence) * 2 ;
+        damage = 50 * (powerP / defenceE) * 2;
     }
     else if (typeP == "fire" && typeE == "electric")
     {
-        damage = 50 * (attack/defence) * 1 ;
+        damage = 50 * (powerP / defenceE) * 1;
     }
     else if (typeP == "electric" && typeE == "fire")
     {
-        damage = 50 * (attack/defence) * 1 ;
+        damage = 50 * (powerP / defenceE) * 1;
     }
     else if (typeP == "water" && typeE == "grass")
     {
-        damage = 50 * (attack/defence) * 0.5 ;
+        damage = 50 * (powerP / defenceE) * 0.5;
     }
     else if (typeP == "grass" && typeE == "water")
     {
-        damage = 50 * (attack/defence) * 2 ;
+        damage = 50 * (powerP / defenceE) * 2;
     }
     else if (typeP == "water" && typeE == "electric")
     {
-        damage = 50 * (attack/defence) * 0.5 ;
+        damage = 50 * (powerP / defenceE) * 0.5;
     }
     else if (typeP == "electric" && typeE == "water")
     {
-        damage = 50 * (attack/defence) * 2 ;
+        damage = 50 * (powerP / defenceE) * 2;
     }
     else if (typeP == "grass" && typeE == "electric")
     {
-        damage = 50 * (attack/defence) * 1 ;
+        damage = 50 * (powerP / defenceE) * 1;
     }
     else if (typeP == "electric" && typeE == "grass")
     {
-        damage = 50 * (attack/defence) * 1 ;
+        damage = 50 * (powerP / defenceE) * 1;
     }
-
-
+    else
+    {
+        damage = 50 * (powerP / defenceE) * 0.5;
+    }
+    return damage;
+}
+string plant(int water, int fert, int temp, string seed)
+{
+    
 }

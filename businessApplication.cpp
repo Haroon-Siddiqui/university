@@ -7,9 +7,11 @@ using namespace std;
 int convertedLeeds, unConvertedLeeds;
 float conversionRate;
 int noOfLeeds;
+
 // Global Arrays
 string name[100], contactNo[100], product[100];
 int leedStatus[100];
+
 //Functions Prototype
 void mainMenu();
 void header();
@@ -17,11 +19,16 @@ void clearBuffer();
 
 int main()
 {
+    
+    system("cls");
+    
+    header();
 
-    int choice; // initialized a random choice so that loop may run for the first time.
+    int choice = 1; // initialized a random choice so that loop may run for the first time.
 
     do
     {
+        
         mainMenu();
         cin >> choice;
         if (cin.fail())
@@ -142,10 +149,10 @@ int main()
 
 void header()
 {
-    cout << " +==============================================================================+ \n";
-    cout << " |                                       CRM                                    |\n";
+    cout << " +==============================================================================+\n";
+    cout << " |                                          CRM                                 |\n";
     cout << " |                              Customer Management System                      |\n";
-    cout << " +==============================================================================+ \n";
+    cout << " +==============================================================================+\n";
 }
 void mainMenu()
 {

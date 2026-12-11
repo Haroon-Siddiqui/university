@@ -1,0 +1,12 @@
+Name: Haroon Usama Siddiqui
+Age: 19
+Matric Marks: 1096
+Inter Marks: 1024
+ECAT Marks: 304
+
+Name: Huzaifa Usama Siddiqui
+Age: 17
+Matric Marks: 0
+Inter Marks: 0
+ECAT Marks: 0
+

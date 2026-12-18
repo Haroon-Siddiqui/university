@@ -448,23 +448,3 @@ void loadUsers(string uName[], string pass[], string role[], int &userCount, str
 
     users.close();
 }
-
-
-/*
-    fstream write;
-
-    write.open("Task3.txt", ios::out);
-
-    write << "s\n"
-    "The sun peeked over the horizon,\n"
-    "painting the sky in shades of orange and pink.\n"
-    "Birds chirped cheerfully,\n"
-    "welcoming the new day.\n"
-    "Sarah sat on her porch,\n"
-    "sipping a cup of steaming coffee.\n"
-    "She took a deep breath,\n"
-    "filling her lungs with the crisp morning air,\n"
-    "and smiled as the world woke up around her.";
-
-    write.close();
-*/

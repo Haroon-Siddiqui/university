@@ -27,7 +27,7 @@ void infiniteDiscountCalculator();
 // Main Function
 int main()
 {
-    // Variable Initializtions and declerations
+    // Variable Initializations and declarations
     int userSelection;
     char repeatProgram = 'y';
 

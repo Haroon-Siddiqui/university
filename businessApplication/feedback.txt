@@ -1,0 +1,3 @@
+CUST0001|The service was quick and helpful.
+CUST0002|Good product quality. Please add more product choices.
+CUST0005|I am liking this application

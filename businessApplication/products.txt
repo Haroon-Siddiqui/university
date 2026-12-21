@@ -1,0 +1,3 @@
+PRD0001|Iphone|1300|Active
+PRD0002|Ipad|1500|Active
+PRD0003|MacBook|2000|Active

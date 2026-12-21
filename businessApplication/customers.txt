@@ -1,0 +1,5 @@
+CUST0001|Haroon-93|H@roon(2007)|Active|41
+CUST0002|bilal|pass123|Active|20
+CUST0003|sara|pass123|Inactive|0
+CUST0004|hamza|pass123|Active|30
+CUST0005|ali|pass123|Active|0

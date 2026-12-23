@@ -1,4 +1,4 @@
-//header Files
+// header Files
 
 #include <iostream>
 #include <cstdlib>
@@ -10,11 +10,44 @@
 using namespace std;
 
 //  MENUs
-
+void loading();
 int mainMenu();
 int userMenu(string customerID, int customerPoints);
 int adminMenu(string adminID);
+void mainHeader();
 
+// SCREEN HEADERS
+void customerDashboardHeader(string customerID, int customerPoints);
+void adminDashboardHeader(string adminID, int totalFeedbacks);
+void myProfileHeader();
+void loyaltyRewardsHeader();
+void customerManagementHeader();
+void publishNoticeHeader();
+void transactionManagementHeader();
+void adminManagementHeader();
+void submitFeedbackHeader();
+void noticeBoardHeader();
+void customerFeedbackHeader();
+void viewAllFeedbackHeader();
+void deleteFeedbackHeader();
+void customerSignUpHeader();
+void customerSignInHeader();
+void addAdminHeader();
+void adminSignInHeader();
+void allAdminsHeader();
+void allCustomersHeader();
+void searchCustomerHeader();
+void changeCustomerStatusHeader();
+void allProductsHeader();
+void searchProductHeader();
+void changeProductStatusHeader();
+void productCatalogueHeader();
+void allTransactionsHeader();
+void searchTransactionHeader();
+void purchaseHistoryHeader();
+void redeemPointsHeader();
+void adminLoyaltyOverviewHeader();
+void customerLoyaltyOverviewHeader();
 
 // Sign up / Sign In
 
@@ -22,7 +55,6 @@ void customerSignUp(int maxCustomers);
 void customerSignIn(int maxCustomers, int maxTransactions);
 void adminSignUp(int maxAdmins);
 void adminSignIn(int maxAdmins, int maxCustomers, int maxProducts, int maxTransactions);
-
 
 // CUSTOMER Dashboard
 
@@ -32,7 +64,6 @@ void giveFeedback(string customerID);
 void customerNoticeBoard();
 void customerLoyaltyOverview(int customerPoints);
 
-
 // ADMIN Dashboard
 
 int customerManagement();
@@ -41,8 +72,9 @@ int transactionManagement();
 int adminManagement();
 void adminNoticeBoard();
 void feedbackManagement();
+void viewAllFeedback();
+void deleteFeedback();
 void adminLoyaltyOverview(int maxCustomers);
-
 
 // CUSTOMER MANAGEMENT
 
@@ -51,14 +83,12 @@ void viewAllCustomers(int maxCustomers);
 void searchCustomer(int maxCustomers);
 void changeCustomerStatus(int maxCustomers);
 
-
 // ADMIN MANAGEMENT
 
 void adminManagementOperations(int maxAdmins);
 void viewAllAdmins(int maxAdmins);
 
-
-// PRODUCT 
+// PRODUCT
 
 void productCatalogueOperations(int maxProducts);
 void addProduct(int maxProducts);
@@ -68,8 +98,7 @@ void changeProductStatus(int maxProducts);
 int loadProducts(int maxProducts, string productIDs[], string productNames[], double productPrices[], string productStatuses[]);
 string generateProductID(int productCount);
 
-
-// TRANSACTIONs 
+// TRANSACTIONs
 
 void transactionManagementOperations(int maxCustomers, int maxProducts, int maxTransactions);
 void addCustomerPurchase(int maxCustomers, int maxProducts, int maxTransactions);
@@ -78,22 +107,19 @@ void searchTransaction(int maxTransactions);
 int loadTransactions(int maxTransactions, string purchaseIDs[], string customerIDs[], string productIDs[], int quantities[], double unitPrices[], double totalAmounts[]);
 string generatePurchaseID(int transactionCount);
 
-
-// LOYALTY 
+// LOYALTY
 
 int loyaltyRewards();
 void loyaltyRewardsOperations(string customerID, int &customerPoints, int maxCustomers);
 void redeemPoints(string customerID, int &customerPoints, int maxCustomers);
 
-
-// File 
+// File
 
 string getField(string record, int fieldNo);
 
 int loadCustomers(string customerIDs[], string usernames[], string passwords[], string statuses[], int points[], int maxCustomers);
 
 int loadAdmins(string adminIDs[], string adminUserNames[], string adminPasswords[], string adminStatuses[], int maxAdmins);
-
 
 // ID Generation
 
@@ -102,8 +128,7 @@ bool userNameCheck(string usernames[], int customerCount, string username);
 string generateCustomerID(int customerCount);
 string generateAdminID(int adminCount);
 
-
-//  COLOUR
+// COLOUR
 
 string RESET();
 string CYAN();
@@ -116,6 +141,8 @@ string RED();
 // main
 int main()
 {
+    // to display ASCII characters
+
     SetConsoleOutputCP(CP_UTF8);
 
     const int maxCustomers = 1000;
@@ -124,6 +151,10 @@ int main()
     const int maxTransactions = 1000;
 
     int choice;
+
+    system("cls");
+
+    loading();
 
     do
     {
@@ -165,71 +196,15 @@ int main()
     return 0;
 }
 
-int mainMenu()
-{
-    int choice;
-
-    cout << CYAN();
-    cout << "╔══════════════════════════════════════════════════╗\n";
-    cout << "║                                                  ║\n";
-    cout << "║            ██████╗ ██████╗ ███╗   ███╗           ║\n";
-    cout << "║           ██╔════╝ ██╔══██╗████╗ ████║           ║\n";
-    cout << "║           ██║      ██████╔╝██╔████╔██║           ║\n";
-    cout << "║           ██║      ██╔══██╗██║╚██╔╝██║           ║\n";
-    cout << "║           ╚██████╗ ██║  ██║██║ ╚═╝ ██║           ║\n";
-    cout << "║            ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝           ║\n";
-    cout << "║                                                  ║\n";
-    cout << "╠══════════════════════════════════════════════════╣\n";
-    cout << "║          " << WHITE() << " Relationship Manager" << RESET() << CYAN() << "                   ║\n";
-    cout << "║           " << RESET() << WHITE() << "& Integrated Loyalty System" << RESET() << CYAN() << "            ║\n";
-    cout << "╚══════════════════════════════════════════════════╝\n" << RESET();
-
-    cout << WHITE();
-    cout << YELLOW() << "      [1]" << RESET() << WHITE() << " Customer Sign In                          \n";
-    cout << YELLOW() << "      [2]" << RESET() << WHITE() << " Customer Sign Up                          \n";
-    cout << YELLOW() << "      [3]" << RESET() << WHITE() << " Admin Sign In                             \n";
-    cout << RESET();
-    cout << RED() << "      [0]" << RESET() << WHITE() << " Exit                                      \n";
-    cout << CYAN() << "════════════════════════════════════════════════════\n" << RESET();
-
-    cout << WHITE() << "\n\tEnter Here: " << RESET();
-
-    if (!(cin >> choice))
-    {
-        cin.clear();
-        cin.ignore(1000, '\n');
-        return -1;
-    }
-
-    cin.ignore(1000, '\n');
-    return choice;
-}
-
 int userMenu(string customerID, int customerPoints)
 {
     system("cls");
 
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << "║                                                  ║\n";
-    cout << RESET() << BOLD_CYAN() << "║                CUSTOMER DASHBOARD                ║\n" << RESET();
-    cout << CYAN() << "║                                                  ║\n";
-    cout << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    mainHeader();
 
-    cout << WHITE() << "  ID: " << RESET() << YELLOW() << customerID
-         << RESET() << WHITE() << "  |  Points: " << RESET() << YELLOW()
-         << customerPoints << RESET() << "\n";
-
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE();
-    cout << "║  " << YELLOW() << "[1]" << WHITE() << " My Profile                                  ║\n";
-    cout << "║  " << YELLOW() << "[2]" << WHITE() << " Purchase History                            ║\n";
-    cout << "║  " << YELLOW() << "[3]" << WHITE() << " Loyalty & Rewards                           ║\n";
-    cout << "║  " << YELLOW() << "[4]" << WHITE() << " Give Feedback                               ║\n";
-    cout << "║  " << YELLOW() << "[5]" << WHITE() << " Notice Board                                ║\n";
-    cout << RESET() << RED() << "║  [0] Sign Out                                    ║\n" << RESET();
-    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+    customerDashboardHeader(customerID, customerPoints);
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -248,6 +223,8 @@ int adminMenu(string adminID)
 {
     system("cls");
 
+    mainHeader();
+
     int choice;
 
     fstream feedbackFile;
@@ -264,27 +241,7 @@ int adminMenu(string adminID)
 
     feedbackFile.close();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << "║                                                  ║\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ADMIN DASHBOARD                 ║\n" << RESET();
-    cout << CYAN() << "║                                                  ║\n";
-    cout << "╠══════════════════════════════════════════════════╣\n" << RESET();
-
-    cout << WHITE() << " ID: " << RESET() << YELLOW() << adminID
-         << RESET() << WHITE() << "  |  Total Feedbacks: " << RESET()
-         << YELLOW() << totalFeedbacks << RESET() << "\n";
-
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE();
-    cout << "║  " << YELLOW() << "[1]" << WHITE() << " Customer Management                         ║\n";
-    cout << "║  " << YELLOW() << "[2]" << WHITE() << " Product Catalogue                           ║\n";
-    cout << "║  " << YELLOW() << "[3]" << WHITE() << " Transaction Management                      ║\n";
-    cout << "║  " << YELLOW() << "[4]" << WHITE() << " Customer Loyalty Overview                   ║\n";
-    cout << "║  " << YELLOW() << "[5]" << WHITE() << " Feedback Management                         ║\n";
-    cout << "║  " << YELLOW() << "[6]" << WHITE() << " Notice Board                                ║\n";
-    cout << "║  " << YELLOW() << "[7]" << WHITE() << " Admin Management                            ║\n";
-    cout << RESET() << RED() << "║  [0] Sign Out                                    ║\n" << RESET();
-    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+    adminDashboardHeader(adminID, totalFeedbacks);
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -302,10 +259,9 @@ int adminMenu(string adminID)
 void myProfile(string customerID, string username, int customerPoints)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                    MY PROFILE                    ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    myProfileHeader();
 
     cout << WHITE() << "\nCustomer ID : " << RESET() << YELLOW() << customerID << RESET();
     cout << WHITE() << "\nUsername    : " << RESET() << YELLOW() << username << RESET();
@@ -318,16 +274,11 @@ void myProfile(string customerID, string username, int customerPoints)
 int loyaltyRewards()
 {
     system("cls");
+    mainHeader();
 
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                LOYALTY & REWARDS                 ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " My Loyalty Account\n";
-    cout << "  " << YELLOW() << "[2]" << WHITE() << " Redeem Rewards\n";
-    cout << RED() << "  [0] Back\n" << RESET();
-    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+    loyaltyRewardsHeader();
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -345,17 +296,11 @@ int loyaltyRewards()
 int customerManagement()
 {
     system("cls");
+    mainHeader();
 
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                CUSTOMER MANAGEMENT               ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " View All Customers\n";
-    cout << "  " << YELLOW() << "[2]" << WHITE() << " Search Customer\n";
-    cout << "  " << YELLOW() << "[3]" << WHITE() << " Activate / Deactivate Customer\n";
-    cout << RED() << "  [0] Back\n" << RESET();
-    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+    customerManagementHeader();
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -373,10 +318,9 @@ int customerManagement()
 void adminNoticeBoard()
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                PUBLISH NEW NOTICE                ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    publishNoticeHeader();
 
     string notice;
 
@@ -399,17 +343,11 @@ void adminNoticeBoard()
 int transactionManagement()
 {
     system("cls");
+    mainHeader();
 
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║               TRANSACTION MANAGEMENT             ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " View All Transactions\n";
-    cout << "  " << YELLOW() << "[2]" << WHITE() << " Search Transaction\n";
-    cout << "  " << YELLOW() << "[3]" << WHITE() << " Add Customer Purchase\n";
-    cout << RED() << "  [0] Back\n" << RESET();
-    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+    transactionManagementHeader();
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -427,16 +365,11 @@ int transactionManagement()
 int adminManagement()
 {
     system("cls");
+    mainHeader();
 
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ADMIN MANAGEMENT                ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " Add New Admin\n";
-    cout << "  " << YELLOW() << "[2]" << WHITE() << " View All Admins\n";
-    cout << RED() << "  [0] Back\n" << RESET();
-    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+    adminManagementHeader();
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -454,9 +387,9 @@ int adminManagement()
 void giveFeedback(string customerID)
 {
     system("cls");
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  SUBMIT FEEDBACK                 ║\n" << RESET();
-    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+    mainHeader();
+
+    submitFeedbackHeader();
 
     string feedback;
 
@@ -478,10 +411,9 @@ void giveFeedback(string customerID)
 void customerNoticeBoard()
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                   NOTICE BOARD                   ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    noticeBoardHeader();
 
     fstream file;
     file.open("notices.txt", ios::in);
@@ -490,7 +422,8 @@ void customerNoticeBoard()
 
     if (getline(file, notice))
     {
-        cout << WHITE() << "\n" << notice << RESET();
+        cout << WHITE() << "\n"
+             << notice << RESET();
     }
     else
     {
@@ -506,14 +439,14 @@ void customerNoticeBoard()
 void customerLoyaltyOverview(int customerPoints)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "========================================\n";
-    cout << RESET() << BOLD_CYAN() << "          MY LOYALTY ACCOUNT\n" << RESET();
-    cout << CYAN() << "========================================\n" << RESET();
+    customerLoyaltyOverviewHeader();
 
     cout << WHITE() << "\n\nAvailable Loyalty Points: " << RESET() << YELLOW() << customerPoints << RESET();
     cout << WHITE() << "\nRedemption Rate: " << RESET() << YELLOW() << "10 Points = Rs. 1" << RESET();
-    cout << CYAN() << "\n\n========================================\n" << RESET();
+    cout << CYAN() << "\n\n========================================\n"
+         << RESET();
 
     cout << WHITE() << "\nPress any key to return..." << RESET();
     getch();
@@ -521,27 +454,72 @@ void customerLoyaltyOverview(int customerPoints)
 
 void feedbackManagement()
 {
+    int choice;
+
+    while (true)
+    {
+        system("cls");
+        mainHeader();
+
+        customerFeedbackHeader();
+
+        cout << WHITE() << "\n\t[1] View All Feedback" << RESET();
+        cout << WHITE() << "\n\t[2] Delete Feedback" << RESET();
+        cout << RED() << "\n\t[0] Back" << RESET();
+
+        cout << WHITE() << "\n\n\tEnter Here: " << RESET();
+
+        if (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+
+            cout << RED() << "\nInvalid input! Enter a number." << RESET();
+            cout << WHITE() << "\nPress any key to continue..." << RESET();
+            getch();
+        }
+        else
+        {
+            cin.ignore(1000, '\n');
+
+            if (choice == 1)
+                viewAllFeedback();
+            else if (choice == 2)
+                deleteFeedback();
+            else if (choice == 0)
+                return;
+            else
+            {
+                cout << RED() << "\nInvalid choice!" << RESET();
+                cout << WHITE() << "\nPress any key to continue..." << RESET();
+                getch();
+            }
+        }
+    }
+}
+
+void viewAllFeedback()
+{
     system("cls");
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║               CUSTOMER FEEDBACK                  ║\n" << RESET();
-    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+    mainHeader();
+
+    viewAllFeedbackHeader();
 
     fstream feedbackFile;
     feedbackFile.open("feedback.txt", ios::in);
 
     string record;
+    int feedbackCount = 0;
 
-    if (!getline(feedbackFile, record))
+    while (getline(feedbackFile, record))
     {
+        feedbackCount++;
+
+        cout << WHITE() << "\n[" << YELLOW() << feedbackCount << WHITE() << "] " << record << RESET() << endl;
+    }
+
+    if (feedbackCount == 0)
         cout << YELLOW() << "\nNo feedback available." << RESET();
-    }
-    else
-    {
-        do
-        {
-            cout << WHITE() << "\n" << record << RESET() << endl;
-        } while (getline(feedbackFile, record));
-    }
 
     feedbackFile.close();
 
@@ -549,13 +527,105 @@ void feedbackManagement()
     getch();
 }
 
+void deleteFeedback()
+{
+    system("cls");
+    mainHeader();
+
+    deleteFeedbackHeader();
+
+    string feedbackRecords[1000];
+    int feedbackCount = 0;
+
+    fstream feedbackFile;
+    feedbackFile.open("feedback.txt", ios::in);
+
+    string record;
+
+    while (getline(feedbackFile, record))
+    {
+        feedbackRecords[feedbackCount] = record;
+        feedbackCount++;
+    }
+
+    feedbackFile.close();
+
+    if (feedbackCount == 0)
+    {
+        cout << YELLOW() << "\nNo feedback available to delete." << RESET();
+        cout << WHITE() << "\nPress any key to return..." << RESET();
+        getch();
+        return;
+    }
+
+    cout << WHITE() << "\nSelect the feedback you want to delete:\n"
+         << RESET();
+
+    for (int i = 0; i < feedbackCount; i++)
+    {
+        cout << WHITE() << "\n[" << YELLOW() << i + 1 << WHITE() << "] " << feedbackRecords[i] << RESET() << endl;
+    }
+
+    int choice;
+
+    cout << WHITE() << "\nEnter the feedback number to delete: " << RESET();
+
+    if (!(cin >> choice))
+    {
+        cin.clear();
+        cin.ignore(1000, '\n');
+
+        cout << RED() << "\nInvalid input! No feedback was deleted." << RESET();
+        cout << WHITE() << "\nPress any key to return..." << RESET();
+        getch();
+        return;
+    }
+
+    cin.ignore(1000, '\n');
+
+    if (choice < 1 || choice > feedbackCount)
+    {
+        cout << RED() << "\nInvalid feedback number! No feedback was deleted." << RESET();
+        cout << WHITE() << "\nPress any key to return..." << RESET();
+        getch();
+        return;
+    }
+
+    char confirmation;
+
+    cout << YELLOW() << "\nAre you sure you want to permanently delete this feedback? (Y/N): " << RESET();
+    cin >> confirmation;
+    cin.ignore(1000, '\n');
+
+    if (confirmation != 'Y' && confirmation != 'y')
+    {
+        cout << YELLOW() << "\nDeletion cancelled. No feedback was deleted." << RESET();
+        cout << WHITE() << "\nPress any key to return..." << RESET();
+        getch();
+        return;
+    }
+
+    feedbackFile.open("feedback.txt", ios::out);
+
+    for (int i = 0; i < feedbackCount; i++)
+    {
+        if (i != choice - 1)
+            feedbackFile << feedbackRecords[i] << endl;
+    }
+
+    feedbackFile.close();
+
+    cout << GREEN() << "\nFeedback deleted successfully!" << RESET();
+    cout << WHITE() << "\nPress any key to return..." << RESET();
+    getch();
+}
+
 void customerSignUp(int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                 CUSTOMER SIGN UP                 ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    customerSignUpHeader();
 
     // Fixed-size local arrays are standard C++; their names and roles are unchanged.
     string customerIDs[1000];
@@ -606,10 +676,9 @@ void customerSignUp(int maxCustomers)
 void customerSignIn(int maxCustomers, int maxTransactions)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                 CUSTOMER SIGN IN                 ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    customerSignInHeader();
 
     string customerIDs[1000];
     string usernames[1000];
@@ -693,10 +762,9 @@ void customerSignIn(int maxCustomers, int maxTransactions)
 void adminSignUp(int maxAdmins)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ADD NEW ADMIN                   ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    addAdminHeader();
 
     string adminIDs[50];
     string adminUserNames[50];
@@ -745,10 +813,9 @@ void adminSignUp(int maxAdmins)
 void adminSignIn(int maxAdmins, int maxCustomers, int maxProducts, int maxTransactions)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ADMIN SIGN IN                   ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    adminSignInHeader();
 
     string adminIDs[50];
     string adminUserNames[50];
@@ -985,10 +1052,9 @@ void adminManagementOperations(int maxAdmins)
 void viewAllAdmins(int maxAdmins)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                    ALL ADMINS                    ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    allAdminsHeader();
 
     string adminIDs[50];
     string adminUserNames[50];
@@ -1004,7 +1070,8 @@ void viewAllAdmins(int maxAdmins)
     else
     {
         cout << WHITE() << "\n\tAdmin ID\tUsername\tStatus\n";
-        cout << CYAN() << "\t------------------------------------------------\n" << RESET();
+        cout << CYAN() << "\t------------------------------------------------\n"
+             << RESET();
 
         for (int i = 0; i < adminCount; i++)
         {
@@ -1048,10 +1115,9 @@ void customerManagementOperations(int maxCustomers)
 void viewAllCustomers(int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ALL CUSTOMERS                   ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    allCustomersHeader();
 
     string customerIDs[1000];
     string usernames[1000];
@@ -1068,7 +1134,8 @@ void viewAllCustomers(int maxCustomers)
     else
     {
         cout << WHITE() << "\n\tCustomer ID\tUsername\tStatus\tPoints\n";
-        cout << CYAN() << "\t------------------------------------------------\n" << RESET();
+        cout << CYAN() << "\t------------------------------------------------\n"
+             << RESET();
 
         for (int i = 0; i < customerCount; i++)
         {
@@ -1086,10 +1153,9 @@ void viewAllCustomers(int maxCustomers)
 void searchCustomer(int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                 SEARCH CUSTOMER                  ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    searchCustomerHeader();
 
     string customerIDs[1000];
     string usernames[1000];
@@ -1142,10 +1208,9 @@ void searchCustomer(int maxCustomers)
 void changeCustomerStatus(int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║           ACTIVATE / DEACTIVATE CUSTOMER         ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    changeCustomerStatusHeader();
 
     string customerIDs[1000];
     string usernames[1000];
@@ -1354,10 +1419,9 @@ void addProduct(int maxProducts)
 void viewAllProducts(int maxProducts)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  ALL PRODUCTS                    ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    allProductsHeader();
 
     string productIDs[200];
     string productNames[200];
@@ -1377,8 +1441,7 @@ void viewAllProducts(int maxProducts)
             cout << WHITE() << "\nProduct ID: " << RESET() << YELLOW() << productIDs[i] << RESET();
             cout << WHITE() << "\nName: " << RESET() << productNames[i];
             cout << WHITE() << "\nPrice: Rs. " << RESET() << YELLOW() << productPrices[i] << RESET();
-            cout << WHITE() << "\nStatus: " << RESET()
-                 << (productStatuses[i] == "Active" ? GREEN() : RED()) << productStatuses[i] << RESET();
+            cout << WHITE() << "\nStatus: " << RESET() << (productStatuses[i] == "Active" ? GREEN() : RED()) << productStatuses[i] << RESET();
             cout << CYAN() << "\n---------------------------------------" << RESET();
         }
     }
@@ -1390,10 +1453,9 @@ void viewAllProducts(int maxProducts)
 void searchProduct(int maxProducts)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                 SEARCH PRODUCT                   ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    searchProductHeader();
 
     string productIDs[200];
     string productNames[200];
@@ -1445,10 +1507,9 @@ void searchProduct(int maxProducts)
 void changeProductStatus(int maxProducts)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║           ACTIVATE / DEACTIVATE PRODUCT          ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    changeProductStatusHeader();
 
     string productIDs[200];
     string productNames[200];
@@ -1707,17 +1768,11 @@ int productCatalogue()
 {
     system("cls");
 
+    mainHeader();
+
     int choice;
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                  PRODUCT CATALOGUE               ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
-    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " Add New Product\n";
-    cout << "  " << YELLOW() << "[2]" << WHITE() << " View All Products\n";
-    cout << "  " << YELLOW() << "[3]" << WHITE() << " Search Product\n";
-    cout << "  " << YELLOW() << "[4]" << WHITE() << " Change Product Status\n";
-    cout << RED() << "  [0] Back\n" << RESET();
-    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+    productCatalogueHeader();
 
     cout << WHITE() << "\n\tEnter Here: " << RESET();
 
@@ -1743,10 +1798,9 @@ void viewAllTransactions(int maxTransactions)
     int transactionCount = loadTransactions(maxTransactions, purchaseIDs, customerIDs, productIDs, quantities, unitPrices, totalAmounts);
 
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                 ALL TRANSACTIONS                 ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    allTransactionsHeader();
 
     if (transactionCount == 0)
     {
@@ -1781,10 +1835,9 @@ void searchTransaction(int maxTransactions)
     int transactionCount = loadTransactions(maxTransactions, purchaseIDs, customerIDs, productIDs, quantities, unitPrices, totalAmounts);
 
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║                SEARCH TRANSACTION                ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    searchTransactionHeader();
 
     if (transactionCount == 0)
     {
@@ -1830,10 +1883,9 @@ void searchTransaction(int maxTransactions)
 void viewCustomerPurchaseHistory(string customerID, int maxTransactions)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "========================================\n";
-    cout << RESET() << BOLD_CYAN() << "          PURCHASE HISTORY\n" << RESET();
-    cout << CYAN() << "========================================\n" << RESET();
+    purchaseHistoryHeader();
 
     string purchaseIDs[1000];
     string customerIDs[1000];
@@ -1853,8 +1905,7 @@ void viewCustomerPurchaseHistory(string customerID, int maxTransactions)
         if (customerIDs[i] == customerID)
         {
             found = true;
-            cout << YELLOW() << "\n" << purchaseIDs[i] << "\t" << productIDs[i] << "\t\t"
-                 << quantities[i] << "\t\t" << totalAmounts[i] << RESET();
+            cout << YELLOW() << "\n" << purchaseIDs[i] << "\t" << productIDs[i] << "\t\t" << quantities[i] << "\t\t" << totalAmounts[i] << RESET();
         }
     }
 
@@ -1893,12 +1944,11 @@ void loyaltyRewardsOperations(string customerID, int &customerPoints, int maxCus
 void redeemPoints(string customerID, int &customerPoints, int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
     int pointsToRedeem;
 
-    cout << CYAN() << "========================================\n";
-    cout << RESET() << BOLD_CYAN() << "             REDEEM POINTS\n" << RESET();
-    cout << CYAN() << "========================================\n" << RESET();
+    redeemPointsHeader();
 
     cout << WHITE() << "\nAvailable Points: " << RESET() << YELLOW() << customerPoints << RESET();
     cout << WHITE() << "\nEnter points to redeem: " << RESET();
@@ -1974,10 +2024,9 @@ void redeemPoints(string customerID, int &customerPoints, int maxCustomers)
 void adminLoyaltyOverview(int maxCustomers)
 {
     system("cls");
+    mainHeader();
 
-    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
-    cout << RESET() << BOLD_CYAN() << "║             CUSTOMER LOYALTY OVERVIEW            ║\n" << RESET();
-    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    adminLoyaltyOverviewHeader();
 
     string customerIDs[1000];
     string usernames[1000];
@@ -1999,8 +2048,7 @@ void adminLoyaltyOverview(int maxCustomers)
 
         for (int i = 0; i < customerCount; i++)
         {
-            cout << YELLOW() << customerIDs[i] << RESET() << WHITE() << "\t"
-                 << usernames[i] << "\t\t" << RESET() << YELLOW() << points[i] << RESET() << endl;
+            cout << YELLOW() << customerIDs[i] << RESET() << WHITE() << "\t" << usernames[i] << "\t\t" << RESET() << YELLOW() << points[i] << RESET() << endl;
 
             totalPoints += points[i];
         }
@@ -2013,7 +2061,352 @@ void adminLoyaltyOverview(int maxCustomers)
     getch();
 }
 
-// Colour helper function definitions
+// Menus and headers
+
+void loading()
+{
+
+    cout << CYAN();
+    cout << "╔══════════════════════════════════════════════════╗\n";
+    cout << "║                                                  ║\n";
+    cout << "║            ██████╗ ██████╗ ███╗   ███╗           ║\n";
+    cout << "║           ██╔════╝ ██╔══██╗████╗ ████║           ║\n";
+    cout << "║           ██║      ██████╔╝██╔████╔██║           ║\n";
+    cout << "║           ██║      ██╔══██╗██║╚██╔╝██║           ║\n";
+    cout << "║           ╚██████╗ ██║  ██║██║ ╚═╝ ██║           ║\n";
+    cout << "║            ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝           ║\n";
+    cout << "║                                                  ║\n";
+    cout << "╠══════════════════════════════════════════════════╣\n";
+    cout << "  " << GREEN();
+    for (int i = 0; i < 48; i++)
+    {
+        cout << "█";
+        Sleep(25);
+    }
+    cout << RESET() << "  \n";
+}
+int mainMenu()
+{
+    int choice;
+
+    cout << CYAN();
+    cout << "╔══════════════════════════════════════════════════╗\n";
+    cout << "║                                                  ║\n";
+    cout << "║            ██████╗ ██████╗ ███╗   ███╗           ║\n";
+    cout << "║           ██╔════╝ ██╔══██╗████╗ ████║           ║\n";
+    cout << "║           ██║      ██████╔╝██╔████╔██║           ║\n";
+    cout << "║           ██║      ██╔══██╗██║╚██╔╝██║           ║\n";
+    cout << "║           ╚██████╗ ██║  ██║██║ ╚═╝ ██║           ║\n";
+    cout << "║            ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝           ║\n";
+    cout << "║                                                  ║\n";
+    cout << "╠══════════════════════════════════════════════════╣\n";
+    cout << "║          " << WHITE() << " Relationship Manager" << RESET() << CYAN() << "                   ║\n";
+    cout << "║           " << RESET() << WHITE() << "& Integrated Loyalty System" << RESET() << CYAN() << "            ║\n";
+    cout << "╚══════════════════════════════════════════════════╝\n" << RESET();
+
+    cout << WHITE();
+    cout << YELLOW() << "      [1]" << RESET() << WHITE() << " Customer Sign In                          \n";
+    cout << YELLOW() << "      [2]" << RESET() << WHITE() << " Customer Sign Up                          \n";
+    cout << YELLOW() << "      [3]" << RESET() << WHITE() << " Admin Sign In                             \n";
+    cout << RESET();
+    cout << RED() << "      [0]" << RESET() << WHITE() << " Exit                                      \n";
+    cout << CYAN() << "════════════════════════════════════════════════════\n" << RESET();
+
+    cout << WHITE() << "\n\tEnter Here: " << RESET();
+
+    if (!(cin >> choice))
+    {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        return -1;
+    }
+
+    cin.ignore(1000, '\n');
+    return choice;
+}
+void mainHeader()
+{
+    cout << BOLD_CYAN();
+    cout << "╭──────────────────────────────────────────────────╮\n";
+    cout << "│  ░░░░▒▒▒▒▓▓▓    ▄▀▀ █▀▄ █▀▄▀█    ▓▓▓▒▒▒▒░░░░     │\n";
+    cout << "│  ░░░░▒▒▒▒▓▓▓    ▀▄▄ █▀▄ █   █    ▓▓▓▒▒▒▒░░░░     │\n";
+    cout << "╰──────────────────────────────────────────────────╯\n";
+
+    cout << RESET();
+}
+
+void customerDashboardHeader(string customerID, int customerPoints)
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << "║                                                  ║\n";
+    cout << RESET() << BOLD_CYAN() << "║                CUSTOMER DASHBOARD                ║\n" << RESET();
+    cout << CYAN() << "║                                                  ║\n";
+    cout << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE() << "  ID: " << RESET() << YELLOW() << customerID << RESET() << WHITE() << "  |  Points: " << RESET() << YELLOW() << customerPoints << RESET() << "\n";
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " My Profile                                  " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " Purchase History                            " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[3]" << WHITE() << " Loyalty & Rewards                           " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[4]" << WHITE() << " Give Feedback                               " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[5]" << WHITE() << " Notice Board                                " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Sign Out                                    " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void adminDashboardHeader(string adminID, int totalFeedbacks)
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << "║                                                  ║\n";
+    cout << RESET() << BOLD_CYAN() << "║                  ADMIN DASHBOARD                 ║\n" << RESET();
+    cout << CYAN() << "║                                                  ║\n";
+    cout << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE() << " ID: " << RESET() << YELLOW() << adminID << RESET() << WHITE() << "  |  Total Feedbacks: " << RESET() << YELLOW() << totalFeedbacks << RESET() << "\n";
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " Customer Management                         " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " Product Catalogue                           " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[3]" << WHITE() << " Transaction Management                      " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[4]" << WHITE() << " Customer Loyalty Overview                   " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[5]" << WHITE() << " Feedback Management                         " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[6]" << WHITE() << " Notice Board                                " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[7]" << WHITE() << " Admin Management                            " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Sign Out                                    " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void myProfileHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                    MY PROFILE                    ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void loyaltyRewardsHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                LOYALTY & REWARDS                 ║\n" << RESET();
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " My Loyalty Account                         " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " Redeem Rewards                             " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Back                                         " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void customerManagementHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║               CUSTOMER MANAGEMENT                ║\n" << RESET();
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " View All Customers                         " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " Search Customer                            " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[3]" << WHITE() << " Activate / Deactivate Customer             " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Back                                         " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void publishNoticeHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                PUBLISH NEW NOTICE                ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void transactionManagementHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║              TRANSACTION MANAGEMENT              ║\n" << RESET();
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " View All Transactions                      " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " Search Transaction                         " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[3]" << WHITE() << " Add Customer Purchase                      " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Back                                         " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void adminManagementHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 ADMIN MANAGEMENT                 ║\n" << RESET();
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE();
+    cout << CYAN() << "║  " << YELLOW() << "[1]" << WHITE() << " Add New Admin                              " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << YELLOW() << "[2]" << WHITE() << " View All Admins                            " << CYAN() << "║\n";
+    cout << CYAN() << "║  " << RED() << "[0] Back                                         " << CYAN() << "║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void submitFeedbackHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 SUBMIT FEEDBACK                  ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void noticeBoardHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                   NOTICE BOARD                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void customerFeedbackHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                CUSTOMER FEEDBACK                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void viewAllFeedbackHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                VIEW ALL FEEDBACK                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void deleteFeedbackHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  DELETE FEEDBACK                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void customerSignUpHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 CUSTOMER SIGN UP                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void customerSignInHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 CUSTOMER SIGN IN                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void addAdminHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  ADD NEW ADMIN                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void adminSignInHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  ADMIN SIGN IN                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void allAdminsHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                    ALL ADMINS                    ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void allCustomersHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  ALL CUSTOMERS                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void searchCustomerHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 SEARCH CUSTOMER                  ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void changeCustomerStatusHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║          ACTIVATE / DEACTIVATE CUSTOMER          ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void allProductsHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                   ALL PRODUCTS                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void searchProductHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  SEARCH PRODUCT                  ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void changeProductStatusHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║          ACTIVATE / DEACTIVATE PRODUCT           ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void productCatalogueHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  PRODUCT CATALOGUE               ║\n" << RESET();
+    cout << CYAN() << "╠══════════════════════════════════════════════════╣\n" << RESET();
+    cout << WHITE() << "\n  " << YELLOW() << "[1]" << WHITE() << " Add New Product\n";
+    cout << "  " << YELLOW() << "[2]" << WHITE() << " View All Products\n";
+    cout << "  " << YELLOW() << "[3]" << WHITE() << " Search Product\n";
+    cout << "  " << YELLOW() << "[4]" << WHITE() << " Change Product Status\n";
+    cout << RED() << "  [0] Back\n" << RESET();
+    cout << CYAN() << "\n╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void allTransactionsHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 ALL TRANSACTIONS                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void searchTransactionHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                SEARCH TRANSACTION                ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void purchaseHistoryHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                 PURCHASE HISTORY                 ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void redeemPointsHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                  REDEEM POINTS                   ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void adminLoyaltyOverviewHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║            CUSTOMER LOYALTY OVERVIEW             ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+void customerLoyaltyOverviewHeader()
+{
+    cout << CYAN() << "╔══════════════════════════════════════════════════╗\n";
+    cout << RESET() << BOLD_CYAN() << "║                MY LOYALTY ACCOUNT                ║\n" << RESET();
+    cout << CYAN() << "╚══════════════════════════════════════════════════╝\n" << RESET();
+}
+
+// Colour functions
 string RESET()
 {
     return "\033[0m";
@@ -2048,9 +2441,6 @@ string RED()
 {
     return "\033[31m";
 }
-
-
-
 
 /*
 
